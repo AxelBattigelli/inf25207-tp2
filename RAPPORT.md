@@ -1,6 +1,6 @@
 # INF38215 — TP 2 : co-routines, déclencheurs et Hibernate
 
-Versions utilisées : OpenJDK 25, Hibernate ORM 6.6.15 (jakarta.persistence), MariaDB 12.3 (client). Hibernate 5.6 du cours vise Java 8 à 17 ; avec le JDK 25 installé ici, le projet est en Hibernate 6. Le fichier `hibernate.cfg.xml` garde `hbm2ddl.auto` à `none`.
+Versions utilisées : compilation `javac --release 11` (JDK 25 installé), Hibernate ORM 5.6.15 (`javax.persistence`), pilote MariaDB 3.3.3, client MariaDB 12.3. Le projet suit le gabarit du cours : `src/`, `lib/`, `build.sh`. `hbm2ddl.auto` reste à `none`.
 
 Le script `tp02_bibliotheque.sql` n’était pas dans le dossier du TP. `creation.sql` et `tests.sql` sont prêts à être lancés juste après ce script. Les sorties ci-dessous sont celles attendues par l’énoncé ; colle les captures réelles après exécution.
 
@@ -40,7 +40,7 @@ Plusieurs déclencheurs pour le même événement ont été créés (stock et jo
 
 ## Exercice 7 — entités
 
-`Membre`, `Livre` et `Emprunt` mappent les tables existantes. Les dates sont des `LocalDate`. Dans `Emprunt`, `id_membre` et `id_livre` sont des `@ManyToOne`. Les clés sont `GenerationType.IDENTITY`. `HibernateUtil` construit la `SessionFactory` depuis `hibernate.cfg.xml`. Identifiant de connexion : utilisateur `axel`, mot de passe vide (à ajuster ; ne pas mettre un mot de passe dans l’archive).
+`Membre`, `Livre` et `Emprunt` mappent les tables existantes. Les dates sont des `LocalDate`. Dans `Emprunt`, `id_membre` et `id_livre` sont des `@ManyToOne`. Les clés sont `GenerationType.IDENTITY`. `HibernateUtil` construit la `SessionFactory` depuis `src/hibernate.cfg.xml`, sur le modèle de la démo du cours (registre de services Hibernate 5.6). Identifiant de connexion : utilisateur `axel`, mot de passe vide (à ajuster ; ne pas mettre un mot de passe dans l’archive). Compilation : `./build.sh`, puis `java -cp "out:lib/*:src" bibliotheque.Main`.
 
 ## Exercice 8 — CRUD
 
@@ -71,4 +71,4 @@ La méthode charge le livre 2, enregistre un emprunt du membre 1, affiche `nbDis
 
 - Énoncé du TP 2 (co-routines, déclencheurs, Hibernate).
 - Documentation MariaDB : procédures stockées, `SIGNAL`, déclencheurs.
-- Documentation Hibernate 6.6 : configuration XML, HQL, `createNativeQuery`.
+- Documentation Hibernate 5.6 : configuration XML, HQL, requêtes natives.
