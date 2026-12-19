@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <property name="connection.driver_class">org.mariadb.jdbc.Driver</property>
+        <property name="connection.url">jdbc:mariadb://127.0.0.1:3306/bibliotheque</property>
+        <property name="connection.username">axel</property>
+        <property name="connection.password"></property>
+
+        <property name="dialect">org.hibernate.dialect.MariaDB106Dialect</property>
+        <property name="current_session_context_class">thread</property>
+        <property name="show_sql">true</property>
+        <!-- none : les tables, les données et les déclencheurs existent déjà -->
+        <property name="hbm2ddl.auto">none</property>
+
+        <mapping class="bibliotheque.Membre"/>
+        <mapping class="bibliotheque.Livre"/>
+        <mapping class="bibliotheque.Emprunt"/>
+    </session-factory>
+</hibernate-configuration>
