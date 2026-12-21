@@ -18,7 +18,7 @@ public class HibernateUtil {
             serviceRegistry = new StandardServiceRegistryBuilder()
                     .applySettings(configuration.getProperties())
                     .build();
-            sessionFactory = configuration.buildSessionFactory(serviceRegistry);
+            sessionFactory = configuration.buildSessionFactory();
             return sessionFactory;
         } catch (Throwable ex) {
             if (serviceRegistry != null) {
