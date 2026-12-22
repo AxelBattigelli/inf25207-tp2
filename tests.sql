@@ -47,6 +47,7 @@ FROM livre
 WHERE id_livre = 2;
 
 -- Exercice 5 : INSERT direct refusé (le bloc capture le SIGNAL pour poursuivre le script)
+DELIMITER $$
 BEGIN NOT ATOMIC
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
@@ -56,7 +57,8 @@ BEGIN NOT ATOMIC
 
     INSERT INTO emprunt (id_membre, id_livre, date_emprunt, date_retour_prevue, date_retour_effective)
     VALUES (1, 5, CURDATE(), DATE_ADD(CURDATE(), INTERVAL 14 DAY), NULL);
-END;
+END $$
+DELIMITER ;
 
 SELECT COUNT(*) AS emprunts_livre_5_en_cours
 FROM emprunt
