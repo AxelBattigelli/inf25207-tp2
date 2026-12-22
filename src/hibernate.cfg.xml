@@ -7,7 +7,7 @@
     <session-factory>
         <property name="connection.driver_class">org.mariadb.jdbc.Driver</property>
         <property name="connection.url">jdbc:mariadb://127.0.0.1:3306/bibliotheque</property>
-        <property name="connection.username">axel</property>
+        <property name="connection.username">root</property>
         <property name="connection.password"></property>
 
         <property name="dialect">org.hibernate.dialect.MariaDB106Dialect</property>

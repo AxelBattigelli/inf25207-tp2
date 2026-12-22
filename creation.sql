@@ -1,6 +1,6 @@
--- INF38215 — TP 2
+-- INF38215 - TP 2
 -- Création des procédures, de la fonction, de journal_emprunt et des déclencheurs.
--- À exécuter juste après tp02_bibliotheque.sql.
+-- À exécuter juste après bibliotheque.sql.
 
 DELIMITER $$
 

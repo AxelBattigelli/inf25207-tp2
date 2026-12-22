@@ -1,6 +1,6 @@
--- INF38215 — TP 2
+-- INF38215 - TP 2
 -- Tests des exercices 1 à 6.
--- À exécuter après tp02_bibliotheque.sql puis creation.sql.
+-- À exécuter après bibliotheque.sql puis creation.sql.
 
 -- Exercice 1
 CALL livres_populaires(2025, 2);
